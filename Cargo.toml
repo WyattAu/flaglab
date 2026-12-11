@@ -18,3 +18,8 @@ tempfile = "3"
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
