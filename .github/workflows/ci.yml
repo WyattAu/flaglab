@@ -5,7 +5,15 @@ on: [push, pull_request]
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  gate:
+    # CI-CORE C1: standard Rust gates from the kit.
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@kit-v1
+
   conformance:
     uses: WyattAu/kit-conformance/.github/workflows/conformance.yml@main
     with:
